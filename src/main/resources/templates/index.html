@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${appName}">Sama Restaurant</title>
+</head>
+<body>
+<h1 th:text="${appName}">Sama Restaurant</h1>
+<p>Status: <strong th:text="${status}">Ready</strong></p>
+<p>JSON endpoint: <a href="/api/status">/api/status</a></p>
+</body>
+</html>
