@@ -1,4 +1,4 @@
-package se.osamah.samarestaurant;
+package se.osamah.samarestaurant.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,10 +11,10 @@ import java.util.Map;
 public class StatusController {
 
     @GetMapping("/status")
-    public Map<String, String> status() {
+    public Map<String, String> getStatus() {
         return Map.of(
-                "service", "sama-restaurant-app",
-                "status", "UP"
+                "status", "UP",
+                "service", "sama-restaurant"
         );
     }
 }

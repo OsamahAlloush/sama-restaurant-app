@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sama Restaurant - Menu</title>
+</head>
+<body>
+<h1>Sama Restaurant Menu</h1>
+<p>
+    <a th:href="@{/}">Home</a> |
+    <a th:href="@{/menu/new}">Add New Dish</a>
+</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Available</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${items}">
+        <td th:text="${item.id}">1</td>
+        <td th:text="${item.name}">Dish</td>
+        <td th:text="${item.category}">MAIN_COURSE</td>
+        <td th:text="${item.price}">100.0</td>
+        <td th:text="${item.available} ? 'Yes' : 'No'">Yes</td>
+        <td>
+            <a th:href="@{/menu/{id}(id=${item.id})}">Details</a> |
+            <a th:href="@{/menu/{id}/edit(id=${item.id})}">Edit</a> |
+            <form th:action="@{/menu/{id}/delete(id=${item.id})}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,4 +1,4 @@
-package se.osamah.samarestaurant;
+package se.osamah.samarestaurant.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,8 +9,7 @@ public class HomeController {
 
     @GetMapping("/")
     public String home(Model model) {
-        model.addAttribute("appName", "Sama Restaurant");
-        model.addAttribute("status", "L1 Starter Ready");
+        model.addAttribute("restaurantName", "Sama Restaurant");
         return "index";
     }
 }
